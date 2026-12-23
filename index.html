@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Склад магазина</title>
+<style>
+:root{--bg:#eef2f0;--card:#fff;--text:#17231f;--line:#cbd6d1;--acc:#0f6b57;--on:#fff;--bad:#b3261e;color-scheme:light}
+:root[data-theme=dark]{--bg:#101816;--card:#18231f;--text:#e4eeea;--line:#32443d;--acc:#5cc9ab;--on:#06231b;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:16px}
+header,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+h1{font-size:1.5rem;margin:0 auto 0 0}
+input,button{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--text)}
+button{cursor:pointer}
+.main{background:var(--acc);border-color:var(--acc);color:var(--on)}
+form{display:grid;gap:8px;margin:16px 0}
+.add{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#login{max-width:340px;margin:12vh auto}
+.table{overflow-x:auto;background:var(--card);border-radius:8px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+td:nth-child(2),td:nth-child(3){white-space:nowrap}
+#search{width:100%;margin-bottom:8px}
+.zero{color:var(--bad);font-weight:600}
+[hidden]{display:none!important}
+.pin{max-width:300px;margin:6vh auto;text-align:center}
+#pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px;justify-content:center;margin-bottom:16px}
+#pad button{height:72px;border-radius:50%;font-size:1.6rem;padding:0;touch-action:manipulation}
+.icon{display:inline-flex;gap:6px;align-items:center;justify-content:center;min-width:44px;height:44px}
+.icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sun,:root[data-theme=dark] .moon{display:none}
+:root[data-theme=dark] .sun{display:block}
+/* оформление */
+body{min-height:100vh;background:radial-gradient(70rem 30rem at 50% -10rem,color-mix(in srgb,var(--acc) 22%,transparent),transparent),var(--bg)}
+h1{letter-spacing:-.02em}
+input,button{border-radius:12px;transition:transform .12s,border-color .2s,background-color .2s,box-shadow .2s}
+button:hover{border-color:var(--acc)}
+button:active{transform:scale(.93)}
+input:focus-visible,button:focus-visible{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+#login,.pin,.add{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px -24px #0008}
+#login,.add{padding:18px}
+.pin{max-width:320px;padding:24px 16px}
+#pad button{border-radius:50%;background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+#pad button:active{background:var(--acc);color:var(--on)}
+#dots{display:flex;gap:16px;justify-content:center;margin:12px 0 24px}
+#dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--acc);transition:transform .2s,background-color .2s}
+#dots i.on{background:var(--acc);transform:scale(1.25)}
+#total{font-size:1.25rem;font-weight:700}
+.table{border:1px solid var(--line);border-radius:16px}
+tbody tr{transition:background-color .2s}
+tbody tr:hover{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+#login,.pin,#app{animation:rise .4s ease-out}
+.shake{animation:shake .4s!important}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#chips{flex-wrap:nowrap;overflow-x:auto;padding:12px 2px}
+#chips button{white-space:nowrap;flex:none}
+small{display:block;opacity:.65}
+#app[aria-busy] table{opacity:.5;pointer-events:none}
+@media (max-width:600px){
+ thead{display:none}
+ .table{border:0;background:none}
+ table,tbody,tr,td{display:block}
+ tr{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 6px;margin-bottom:12px}
+ td{border:0;padding:4px 10px}
+ td:first-child{font-size:1.15rem;font-weight:700}
+ td:nth-child(2)::before,td:nth-child(3)::before{content:attr(data-label) ": ";opacity:.65;font-weight:400}
+ td:last-child{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px}
+ td:last-child button{flex:1;min-height:44px}
+}
+#fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:62px;height:62px;border-radius:50%;padding:0;font-size:2rem;box-shadow:0 10px 24px -8px #0009;z-index:2}
+#app{padding-bottom:90px}
+@media (max-width:600px){
+ main{padding:12px}
+ h1{font-size:1.25rem}
+ #edit{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:3;max-height:85vh;overflow:auto;border-radius:24px 24px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));animation:rise .25s ease-out}
+ #edit input,#edit button{min-height:48px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1 data-t="title"></h1>
+  <button id="lang" class="icon"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span></span></button>
+  <button id="theme" class="icon"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.5 19 19M19 5l-1.500 1.5M6.5 17.500 5 19"/></svg></button>
+  <button id="out" data-t="out" hidden></button>
+</header>
+<p id="msg" role="status" style="text-align:center"></p>
+
+<form id="login">
+  <input id="pass" type="password" data-p="pass" autocomplete="current-password" minlength="12" required>
+  <input id="token" type="password" data-p="token" autocomplete="off">
+  <button class="main" data-t="enter"></button>
+</form>
+
+<div id="pin" class="pin" hidden>
+  <p id="pinTitle"></p>
+  <div id="dots" aria-live="polite"></div>
+  <div id="pad"></div>
+  <button id="forget" data-t="forget"></button>
+</div>
+
+<section id="app" hidden>
+  <form id="edit" class="add">
+    <input name="name" data-p="name" required>
+    <input name="cat" list="cats" data-p="cat" maxlength="40">
+    <datalist id="cats"></datalist>
+    <input name="qty" type="number" inputmode="numeric" min="0" step="1" data-p="qty" required>
+    <input name="price" type="number" inputmode="decimal" min="0" step="0.01" data-p="price" required>
+    <button class="main" data-t="save"></button>
+    <button type="reset" data-t="cancel"></button>
+  </form>
+  <button id="fab" class="main" type="button">+</button>
+  <input id="search" data-p="search">
+  <div id="chips" class="row"></div>
+  <p id="total"></p>
+  <div class="table"><table>
+    <thead><tr><th data-t="name"></th><th data-t="qty"></th><th data-t="price"></th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</section>
+</main>
+
+<script>
+// === ЗАПОЛНИТЕ ДВЕ СТРОКИ (пароль и токен сюда НЕ пишите) ===
+const OWNER = 'yurmkyan';
+const REPO = 'Shop';
+
+const T = {
+ ru:{title:'Склад магазина',theme:'Тема',out:'Выйти',pass:'Пароль',enter:'Войти',name:'Товар',qty:'Количество',price:'Цена, ֏',save:'Сохранить',cancel:'Отмена',search:'Поиск товара',edit:'Изменить',del:'Удалить',sure:'Удалить товар?',total:'Стоимость склада',bad:'Неверный пароль или токен.',forget:'Забыть это устройство',enterPin:'Введите PIN-код',newPin:'Придумайте PIN из 6 цифр',repeatPin:'Повторите PIN',wrong:'Неверный PIN. Осталось попыток: ',differ:'PIN-коды не совпали.',cat:'Категория (новая или из списка)',all:'Все',other:'Без категории',token:'Токен GitHub (нужен для редактирования)',again:'Это первый вход. Повторите пароль:',busy:'Данные изменились на другом устройстве. Список обновлён, повторите действие.',err:'Ошибка: ',setup:'Сначала впишите логин и репозиторий в index.html.'},
+ hy:{title:'Խանութի պահեստ',theme:'Թեմա',out:'Դուրս գալ',pass:'Գաղտնաբառ',enter:'Մուտք',name:'Ապրանք',qty:'Քանակ',price:'Գին, ֏',save:'Պահպանել',cancel:'Չեղարկել',search:'Որոնել ապրանք',edit:'Փոխել',del:'Ջնջել',sure:'Ջնջե՞լ ապրանքը։',total:'Պահեստի արժեքը',bad:'Սխալ գաղտնաբառ կամ թոքեն։',forget:'Մոռանալ այս սարքը',enterPin:'Մուտքագրեք PIN կոդը',newPin:'Ստեղծեք 6 թվանշանից PIN կոդ',repeatPin:'Կրկնեք PIN կոդը',wrong:'Սխալ PIN կոդ։ Մնացած փորձերը՝ ',differ:'PIN կոդերը չեն համընկնում։',cat:'Կատեգորիա (նոր կամ ցանկից)',all:'Բոլորը',other:'Առանց կատեգորիայի',token:'GitHub-ի թոքեն (խմբագրելու համար)',again:'Սա առաջին մուտքն է։ Կրկնեք գաղտնաբառը՝',busy:'Տվյալները փոխվել են մեկ այլ սարքից։ Ցանկը թարմացվել է, կրկնեք գործողությունը։',err:'Սխալ՝ ',setup:'Նախ index.html ֆայլում գրեք ձեր մուտքանունը և պահոցի անունը։'}
+};
+const $ = s => document.querySelector(s);
+const load = k => { try { return localStorage.getItem(k) } catch { return null } };
+const keep = (k,v) => { try { localStorage.setItem(k,v) } catch {} };
+let lang = load('lang') || 'ru', items = [], editId = null;
+const ready = !OWNER.includes('ВАШ');
+const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/data.json`;
+let pass = '', token = '', sha = null;
+let filter = null, saving = false, mode = '', typedPin = '', firstPin = '', busy = false;
+const enc = new TextEncoder();
+const b64 = a => { let s = ''; new Uint8Array(a).forEach(c => s += String.fromCharCode(c)); return btoa(s) };
+const un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function keyFor(salt, secret){
+  const base = await crypto.subtle.importKey('raw', enc.encode(secret), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:600000, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+}
+async function lock(obj, secret = pass){
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const d = await crypto.subtle.encrypt({name:'AES-GCM', iv}, await keyFor(salt, secret), enc.encode(JSON.stringify(obj)));
+  return JSON.stringify({salt:b64(salt), iv:b64(iv), d:b64(d)});
+}
+async function unlock(text, secret = pass){
+  const o = JSON.parse(text);
+  const d = await crypto.subtle.decrypt({name:'AES-GCM', iv:un(o.iv)}, await keyFor(un(o.salt), secret), un(o.d));
+  return JSON.parse(new TextDecoder().decode(d));
+}
+const gh = (url, opt = {}) => fetch(url, {cache:'no-store', ...opt, headers:{Accept:'application/vnd.github+json', ...(token && {Authorization:'Bearer ' + token})}});
+
+function paint(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = t[e.dataset.t]);
+  document.querySelectorAll('[data-p]').forEach(e => { e.placeholder = t[e.dataset.p]; e.setAttribute('aria-label', t[e.dataset.p]) });
+  $('#lang span').textContent = lang === 'ru' ? 'ՀԱՅ' : 'РУ';
+  for (const [id, label] of [['#lang', lang === 'ru' ? 'Հայերեն' : 'Русский'], ['#theme', t.theme]]) { $(id).title = label; $(id).setAttribute('aria-label', label) }
+  $('#msg').textContent = ready ? '' : t.setup;
+  if (mode) $('#pinTitle').textContent = t[mode];
+  render();
+}
+function render(){
+  const t = T[lang], q = $('#search').value.toLowerCase();
+  const cats = [...new Set(items.map(i => i.cat || ''))].sort((a,b) => a.localeCompare(b));
+  if (filter !== null && !cats.includes(filter)) filter = null;
+  $('#cats').replaceChildren(...cats.filter(Boolean).map(c => new Option(c)));
+  $('#chips').replaceChildren(...(items.length ? [null, ...cats] : []).map(c => {
+    const b = document.createElement('button');
+    b.textContent = c === null ? t.all : c || t.other;
+    if (c === filter) b.className = 'main';
+    b.onclick = () => { filter = c; render() };
+    return b;
+  }));
+  const shown = items.filter(i => i.name.toLowerCase().includes(q) && (filter === null || (i.cat || '') === filter));
+  $('#rows').replaceChildren(...shown.map(i => {
+    const tr = document.createElement('tr');
+    [i.name, i.qty, Number(i.price).toLocaleString()].forEach((v,n) => {
+      const td = tr.insertCell(); td.textContent = v;
+      if (n === 1 && i.qty == 0) td.className = 'zero';
+      td.dataset.label = [t.name, t.qty, t.price][n];
+      if (n === 0 && i.cat) { const c = document.createElement('small'); c.textContent = i.cat; td.append(c) }
+    });
+    const td = tr.insertCell();
+    if (!token) return tr;
+    const btn = (label, fn) => { const b = document.createElement('button'); b.textContent = label; b.onclick = fn; td.append(b, ' ') };
+    for (const d of [-1, 1]) btn(d < 0 ? '−' : '+', () => { if (i.qty + d >= 0) save(items.map(x => x.id === i.id ? {...x, qty: x.qty + d} : x)) });
+    btn(t.edit, () => { $('#edit').hidden = false; editId = i.id; for (const k of ['name','cat','qty','price']) $('#edit').elements[k].value = i[k]; scrollTo(0,0) });
+    btn(t.del, async () => { if (!confirm(t.sure)) return; await save(items.filter(x => x.id !== i.id)) });
+    return tr;
+  }));
+  $('#total').textContent = t.total + ': ' + shown.reduce((s,i) => s + i.qty * i.price, 0).toLocaleString() + ' ֏';
+}
+const fail = e => $('#msg').textContent = T[lang].err + e.message;
+async function fetchItems(){
+  const r = await gh(API);
+  if (r.status === 404) { sha = null; items = []; return }
+  if (!r.ok) throw new Error('GitHub ' + r.status);
+  const file = await r.json();
+  items = await unlock(atob(file.content.replace(/\s/g, '')));
+  items.sort((a,b) => a.name.localeCompare(b.name));
+  sha = file.sha;
+}
+async function save(next){
+  if (saving) return false;
+  saving = true; $('#app').setAttribute('aria-busy', 'true');
+  try {
+    const content = btoa(await lock(next));
+    const r = await gh(API, {method:'PUT', body:JSON.stringify({message:'update', content, ...(sha && {sha})})});
+    if (r.status === 409 || r.status === 422) { await fetchItems(); render(); $('#msg').textContent = T[lang].busy; return false }
+    if (!r.ok) throw new Error('GitHub ' + r.status);
+    sha = (await r.json()).content.sha;
+    items = next.sort((a,b) => a.name.localeCompare(b.name));
+    $('#msg').textContent = ''; render(); return true;
+  } catch (e) { fail(e); return false }
+  finally { saving = false; $('#app').removeAttribute('aria-busy') }
+}
+function show(on){
+  $('#login').hidden = on; $('#app').hidden = !on; $('#out').hidden = !on;
+  $('#edit').hidden = true; $('#fab').hidden = !token;
+  render();
+}
+async function connect(){
+  await fetchItems();
+  if (token) {
+    const r = await gh(`https://api.github.com/repos/${OWNER}/${REPO}`);
+    if (!r.ok || !(await r.json()).permissions?.push) throw new Error();
+  }
+}
+function askPin(m){
+  mode = m; typedPin = ''; dots();
+  $('#login').hidden = true; $('#pin').hidden = false;
+  $('#forget').hidden = m !== 'enterPin';
+  $('#pinTitle').textContent = T[lang][m];
+}
+function dots(){
+  const box = $('#dots');
+  while (box.children.length < 6) box.append(document.createElement('i'));
+  [...box.children].forEach((d,n) => d.classList.toggle('on', n < typedPin.length));
+}
+function shake(){ const p = $('#pin'); p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); navigator.vibrate?.(150) }
+function enter(){ mode = ''; $('#pin').hidden = true; $('#msg').textContent = ''; show(true) }
+function forget(){ try { localStorage.removeItem('vault'); localStorage.removeItem('tries') } catch {} location.reload() }
+async function press(k){
+  if (!mode || busy) return;
+  if (k === '⌫') typedPin = typedPin.slice(0, -1);
+  else if (typedPin.length < 6) typedPin += k;
+  dots();
+  if (typedPin.length < 6) return;
+  busy = true;
+  const pin = typedPin;
+  if (mode === 'newPin') { firstPin = pin; askPin('repeatPin') }
+  else if (mode === 'repeatPin') {
+    if (pin !== firstPin) { askPin('newPin'); $('#msg').textContent = T[lang].differ; shake() }
+    else { keep('vault', await lock({pass, token}, pin)); keep('tries', 0); enter() }
+  } else {
+    let v = null;
+    try { v = await unlock(load('vault'), pin) } catch {}
+    if (!v) {
+      const n = Number(load('tries') || 0) + 1;
+      keep('tries', n);
+      if (n >= 5) forget();
+      else { askPin('enterPin'); $('#msg').textContent = T[lang].wrong + (5 - n); shake() }
+    } else {
+      keep('tries', 0); ({pass, token} = v);
+      try { await connect(); enter() }
+      catch (e) { askPin('enterPin'); $('#msg').textContent = T[lang].err + (e.message || e.name) }
+    }
+  }
+  busy = false;
+}
+for (const k of ['1','2','3','4','5','6','7','8','9','','0','⌫']) {
+  const b = document.createElement(k ? 'button' : 'span');
+  b.textContent = k; if (k) b.onclick = () => press(k);
+  $('#pad').append(b);
+}
+addEventListener('keydown', e => { if (/^\d$/.test(e.key)) press(e.key); if (e.key === 'Backspace') press('⌫') });
+$('#forget').onclick = forget;
+$('#login').onsubmit = async e => {
+  e.preventDefault();
+  if (!ready) return;
+  pass = $('#pass').value; token = $('#token').value.trim();
+  try {
+    await connect();
+    if (!sha && prompt(T[lang].again) !== pass) throw new Error();
+    $('#pass').value = $('#token').value = ''; $('#msg').textContent = '';
+    askPin('newPin');
+  } catch { token = pass = ''; $('#msg').textContent = T[lang].bad }
+};
+$('#edit').onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target, f = form.elements;
+  const row = {id: editId || Date.now(), name: f.name.value.trim(), cat: f.cat.value.trim(), qty: +f.qty.value, price: +f.price.value};
+  if (await save([...items.filter(x => x.id !== row.id), row])) form.reset();
+};
+$('#edit').onreset = () => { editId = null; $('#edit').hidden = true };
+$('#fab').onclick = () => { $('#edit').reset(); $('#edit').hidden = false; $('#edit').elements.name.focus() };
+$('#search').oninput = render;
+$('#out').onclick = () => location.reload();
+$('#lang').onclick = () => { lang = lang === 'ru' ? 'hy' : 'ru'; keep('lang', lang); paint() };
+const setTheme = v => document.documentElement.dataset.theme = v;
+setTheme(load('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+$('#theme').onclick = () => { const v = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; setTheme(v); keep('theme', v) };
+paint();
+if (load('vault')) askPin('enterPin');
+</script>
+</body>
+</html>
