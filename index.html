@@ -98,6 +98,8 @@ button:disabled{opacity:.5}
   <h1 data-t="title"></h1>
   <button id="lang" class="icon"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span></span></button>
   <button id="theme" class="icon"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.5 19 19M19 5l-1.500 1.5M6.5 17.500 5 19"/></svg></button>
+  <button id="back" data-t="back" type="button" onclick="location.reload()" hidden></button>
+  <button id="in" data-t="enter" type="button" hidden></button>
   <button id="out" data-t="out" hidden></button>
 </header>
 <p id="msg" role="status" style="text-align:center"></p>
@@ -149,8 +151,8 @@ const OWNER = 'yurmkyan';
 const REPO = 'Shop';
 
 const T = {
- ru:{delArch:'Удалить из архива',sureArch:'Удалить эту запись навсегда?',stock:'Склад',open:'Заказы',arch:'Архив',order:'Заказ',howMany:'Сколько штук заказали?',client:'Кто заказал? (имя, телефон или пусто)',sent:'Отправлено',ship:'Отправил 1 шт',cancelOrder:'Отменить заказ',sureShip:'Подтвердить отправку 1 шт?',sureCancel:'Отменить заказ?',noStock:'На складе этого товара нет.',hasOrders:'Сначала закройте заказы на этот товар.',noOpen:'Активных заказов нет. Создайте заказ кнопкой «Заказ» у товара на складе.',noArch:'Архив пока пуст.',created:'Заказ от',done:'Выполнен',cancelled:'Отменён',title:'Склад магазина',theme:'Тема',out:'Выйти',pass:'Пароль',enter:'Войти',name:'Товар',qty:'Количество',price:'Цена, ֏',save:'Сохранить',cancel:'Отмена',search:'Поиск товара',edit:'Изменить',del:'Удалить',sure:'Удалить товар?',total:'Стоимость склада',bad:'Неверный пароль или токен.',forget:'Забыть это устройство',enterPin:'Введите PIN-код',newPin:'Придумайте PIN из 6 цифр',repeatPin:'Повторите PIN',wrong:'Неверный PIN. Осталось попыток: ',differ:'PIN-коды не совпали.',cat:'Категория (новая или из списка)',all:'Все',other:'Без категории',desc:'Описание',photo:'Фото',nophoto:'Убрать фото',token:'Токен GitHub (нужен для редактирования)',again:'Это первый вход. Повторите пароль:',busy:'Данные изменились на другом устройстве. Список обновлён, повторите действие.',err:'Ошибка: ',setup:'Сначала впишите логин и репозиторий в index.html.'},
- hy:{delArch:'Ջնջել արխիվից',sureArch:'Ջնջե՞լ այս գրառումը ընդմիշտ։',stock:'Պահեստ',open:'Պատվերներ',arch:'Արխիվ',order:'Պատվեր',howMany:'Քանի՞ հատ են պատվիրել։',client:'Ո՞վ է պատվիրել (անուն, հեռախոս կամ դատարկ)',sent:'Ուղարկված է',ship:'Ուղարկեցի 1 հատ',cancelOrder:'Չեղարկել պատվերը',sureShip:'Հաստատե՞լ 1 հատի ուղարկումը։',sureCancel:'Չեղարկե՞լ պատվերը։',noStock:'Այս ապրանքը պահեստում չկա։',hasOrders:'Նախ փակեք այս ապրանքի պատվերները։',noOpen:'Ակտիվ պատվերներ չկան։ Ստեղծեք պատվեր ապրանքի «Պատվեր» կոճակով։',noArch:'Արխիվը դեռ դատարկ է։',created:'Պատվերի օրը',done:'Կատարված է',cancelled:'Չեղարկված է',title:'Խանութի պահեստ',theme:'Թեմա',out:'Դուրս գալ',pass:'Գաղտնաբառ',enter:'Մուտք',name:'Ապրանք',qty:'Քանակ',price:'Գին, ֏',save:'Պահպանել',cancel:'Չեղարկել',search:'Որոնել ապրանք',edit:'Փոխել',del:'Ջնջել',sure:'Ջնջե՞լ ապրանքը։',total:'Պահեստի արժեքը',bad:'Սխալ գաղտնաբառ կամ թոքեն։',forget:'Մոռանալ այս սարքը',enterPin:'Մուտքագրեք PIN կոդը',newPin:'Ստեղծեք 6 թվանշանից PIN կոդ',repeatPin:'Կրկնեք PIN կոդը',wrong:'Սխալ PIN կոդ։ Մնացած փորձերը՝ ',differ:'PIN կոդերը չեն համընկնում։',cat:'Կատեգորիա (նոր կամ ցանկից)',all:'Բոլորը',other:'Առանց կատեգորիայի',desc:'Նկարագրություն',photo:'Լուսանկար',nophoto:'Հեռացնել լուսանկարը',token:'GitHub-ի թոքեն (խմբագրելու համար)',again:'Սա առաջին մուտքն է։ Կրկնեք գաղտնաբառը՝',busy:'Տվյալները փոխվել են մեկ այլ սարքից։ Ցանկը թարմացվել է, կրկնեք գործողությունը։',err:'Սխալ՝ ',setup:'Նախ index.html ֆայլում գրեք ձեր մուտքանունը և պահոցի անունը։'}
+ ru:{back:'Назад',pubWait:'Витрина пока пуста.',delArch:'Удалить из архива',sureArch:'Удалить эту запись навсегда?',stock:'Склад',open:'Заказы',arch:'Архив',order:'Заказ',howMany:'Сколько штук заказали?',client:'Кто заказал? (имя, телефон или пусто)',sent:'Отправлено',ship:'Отправил 1 шт',cancelOrder:'Отменить заказ',sureShip:'Подтвердить отправку 1 шт?',sureCancel:'Отменить заказ?',noStock:'На складе этого товара нет.',hasOrders:'Сначала закройте заказы на этот товар.',noOpen:'Активных заказов нет. Создайте заказ кнопкой «Заказ» у товара на складе.',noArch:'Архив пока пуст.',created:'Заказ от',done:'Выполнен',cancelled:'Отменён',title:'Склад магазина',theme:'Тема',out:'Выйти',pass:'Пароль',enter:'Войти',name:'Товар',qty:'Количество',price:'Цена, ֏',save:'Сохранить',cancel:'Отмена',search:'Поиск товара',edit:'Изменить',del:'Удалить',sure:'Удалить товар?',total:'Стоимость склада',bad:'Неверный пароль или токен.',forget:'Забыть это устройство',enterPin:'Введите PIN-код',newPin:'Придумайте PIN из 6 цифр',repeatPin:'Повторите PIN',wrong:'Неверный PIN. Осталось попыток: ',differ:'PIN-коды не совпали.',cat:'Категория (новая или из списка)',all:'Все',other:'Без категории',desc:'Описание',photo:'Фото',nophoto:'Убрать фото',token:'Токен GitHub (нужен для редактирования)',again:'Это первый вход. Повторите пароль:',busy:'Данные изменились на другом устройстве. Список обновлён, повторите действие.',err:'Ошибка: ',setup:'Сначала впишите логин и репозиторий в index.html.'},
+ hy:{back:'Հետ',pubWait:'Ցուցափեղկը դեռ դատարկ է։',delArch:'Ջնջել արխիվից',sureArch:'Ջնջե՞լ այս գրառումը ընդմիշտ։',stock:'Պահեստ',open:'Պատվերներ',arch:'Արխիվ',order:'Պատվեր',howMany:'Քանի՞ հատ են պատվիրել։',client:'Ո՞վ է պատվիրել (անուն, հեռախոս կամ դատարկ)',sent:'Ուղարկված է',ship:'Ուղարկեցի 1 հատ',cancelOrder:'Չեղարկել պատվերը',sureShip:'Հաստատե՞լ 1 հատի ուղարկումը։',sureCancel:'Չեղարկե՞լ պատվերը։',noStock:'Այս ապրանքը պահեստում չկա։',hasOrders:'Նախ փակեք այս ապրանքի պատվերները։',noOpen:'Ակտիվ պատվերներ չկան։ Ստեղծեք պատվեր ապրանքի «Պատվեր» կոճակով։',noArch:'Արխիվը դեռ դատարկ է։',created:'Պատվերի օրը',done:'Կատարված է',cancelled:'Չեղարկված է',title:'Խանութի պահեստ',theme:'Թեմա',out:'Դուրս գալ',pass:'Գաղտնաբառ',enter:'Մուտք',name:'Ապրանք',qty:'Քանակ',price:'Գին, ֏',save:'Պահպանել',cancel:'Չեղարկել',search:'Որոնել ապրանք',edit:'Փոխել',del:'Ջնջել',sure:'Ջնջե՞լ ապրանքը։',total:'Պահեստի արժեքը',bad:'Սխալ գաղտնաբառ կամ թոքեն։',forget:'Մոռանալ այս սարքը',enterPin:'Մուտքագրեք PIN կոդը',newPin:'Ստեղծեք 6 թվանշանից PIN կոդ',repeatPin:'Կրկնեք PIN կոդը',wrong:'Սխալ PIN կոդ։ Մնացած փորձերը՝ ',differ:'PIN կոդերը չեն համընկնում։',cat:'Կատեգորիա (նոր կամ ցանկից)',all:'Բոլորը',other:'Առանց կատեգորիայի',desc:'Նկարագրություն',photo:'Լուսանկար',nophoto:'Հեռացնել լուսանկարը',token:'GitHub-ի թոքեն (խմբագրելու համար)',again:'Սա առաջին մուտքն է։ Կրկնեք գաղտնաբառը՝',busy:'Տվյալները փոխվել են մեկ այլ սարքից։ Ցանկը թարմացվել է, կրկնեք գործողությունը։',err:'Սխալ՝ ',setup:'Նախ index.html ֆայլում գրեք ձեր մուտքանունը և պահոցի անունը։'}
 };
 const $ = s => document.querySelector(s);
 const load = k => { try { return localStorage.getItem(k) } catch { return null } };
@@ -193,6 +195,7 @@ function paint(){
   render();
 }
 function renderOrders(){
+  $('#tabs').hidden = guest; $('#total').hidden = guest;
   const t = T[lang], when = d => new Date(d).toLocaleString(lang === 'ru' ? 'ru-RU' : 'hy-AM', {dateStyle:'short', timeStyle:'short'});
   const open = orders.filter(o => !o.closed);
   $('#tabs').replaceChildren(...['stock','open','arch'].map(k => {
@@ -306,7 +309,7 @@ async function upload(file){
 }
 function photoSrc(p){
   if (!cache.has(p.f)) cache.set(p.f, (async () => {
-    const r = await fetch(fileUrl(p.f), {headers:{Accept:'application/vnd.github.raw+json', ...(token && {Authorization:'Bearer ' + token})}});
+    const r = await fetch(token ? fileUrl(p.f) : 'photos/' + p.f, {headers:{Accept:'application/vnd.github.raw+json', ...(token && {Authorization:'Bearer ' + token})}});
     if (!r.ok) throw new Error('GitHub ' + r.status);
     const a = new Uint8Array(await r.arrayBuffer());
     const aes = await crypto.subtle.importKey('raw', un(p.k), 'AES-GCM', false, ['decrypt']);
@@ -348,11 +351,43 @@ async function save(next, nextOrders = orders){
     if (!r.ok) throw new Error('GitHub ' + r.status);
     sha = (await r.json()).content.sha;
     items = next.sort((a,b) => a.name.localeCompare(b.name)); orders = nextOrders;
+    if (token) await publish();
     $('#msg').textContent = ''; render(); return true;
   } catch (e) { fail(e); return false }
   finally { saving = false; $('#app').removeAttribute('aria-busy') }
 }
+let guest = false, queue = Promise.resolve();
+// открытая копия для посетителей: только товары, без заказов и клиентов
+function publish(){
+  queue = queue.catch(() => {}).then(async () => {
+    const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/public.json`;
+    const content = b64(enc.encode(JSON.stringify(items)));
+    const r = await gh(url);
+    if (!r.ok && r.status !== 404) throw new Error('GitHub ' + r.status);
+    const old = r.ok ? await r.json() : null;
+    if (old && old.content.replace(/\s/g, '') === content) return;
+    const w = await gh(url, {method:'PUT', body:JSON.stringify({message:'public', content, ...(old && {sha:old.sha})})});
+    if (!w.ok) throw new Error('GitHub ' + w.status);
+  });
+  return queue;
+}
+async function showGuest(){
+  guest = true; tab = 'stock'; $('#login').hidden = true; render(); $('#app').hidden = false; $('#in').hidden = false; $('#edit').hidden = true; $('#fab').hidden = true;
+  try {
+    const r = await fetch('public.json?t=' + Date.now(), {cache:'no-store'});
+    if (!guest) return;
+    if (r.status === 404) { $('#msg').textContent = T[lang].pubWait; return }
+    if (!r.ok) throw new Error(r.status);
+    const list = await r.json();
+    if (guest) { items = list; render() }
+  } catch (e) { fail(e) }
+}
+$('#in').onclick = () => {
+  guest = false; $('#in').hidden = true; $('#back').hidden = false; $('#app').hidden = true; $('#msg').textContent = '';
+  if (load('vault')) askPin('enterPin'); else $('#login').hidden = false;
+};
 function show(on){
+  guest = false; $('#in').hidden = true; $('#back').hidden = true;
   $('#login').hidden = on; $('#app').hidden = !on; $('#out').hidden = !on;
   $('#edit').hidden = true; tab = 'stock';
   render();
@@ -376,7 +411,7 @@ function dots(){
   [...box.children].forEach((d,n) => d.classList.toggle('on', n < typedPin.length));
 }
 function shake(){ const p = $('#pin'); p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); navigator.vibrate?.(150) }
-function enter(){ mode = ''; $('#pin').hidden = true; $('#msg').textContent = ''; show(true) }
+function enter(){ mode = ''; $('#pin').hidden = true; $('#msg').textContent = ''; show(true); if (token) publish().catch(fail) }
 function forget(){ try { localStorage.removeItem('vault'); localStorage.removeItem('tries') } catch {} location.reload() }
 async function press(k){
   if (!mode || busy) return;
@@ -450,7 +485,7 @@ const setTheme = v => document.documentElement.dataset.theme = v;
 setTheme(load('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
 $('#theme').onclick = () => { const v = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; setTheme(v); keep('theme', v) };
 paint();
-if (load('vault')) askPin('enterPin');
+showGuest();
 </script>
 </body>
 </html>
